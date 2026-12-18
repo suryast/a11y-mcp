@@ -19,3 +19,7 @@ npm-debug.log*
 # Environment
 .env
 .env.local
+
+# Signed-in sessions and scan reports
+.auth/
+a11y-reports/
