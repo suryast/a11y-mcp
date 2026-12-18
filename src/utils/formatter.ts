@@ -6,7 +6,7 @@ const MAX_HTML_LENGTH = 200;
 type AxeRule = AxeResults['violations'][number];
 type AxeNode = AxeRule['nodes'][number];
 
-const truncateHtml = (html: string) => {
+export const truncateHtml = (html: string) => {
   if (html.length <= MAX_HTML_LENGTH) {
     return html;
   }
@@ -14,7 +14,7 @@ const truncateHtml = (html: string) => {
   return `${html.slice(0, MAX_HTML_LENGTH)}...`;
 };
 
-const getNodeSummary = (node: AxeNode) => {
+export const getNodeSummary = (node: AxeNode) => {
   if (node.failureSummary) {
     return node.failureSummary;
   }
@@ -31,7 +31,7 @@ const getNodeSummary = (node: AxeNode) => {
   return messages.join(' | ');
 };
 
-const formatTarget = (target: AxeNode['target']): string[] =>
+export const formatTarget = (target: AxeNode['target']): string[] =>
   target.map(selector => (Array.isArray(selector) ? selector.join(' ') : String(selector)));
 
 const mapNodes = (nodes: AxeNode[]): FormattedNode[] =>
@@ -52,7 +52,7 @@ const mapRules = (rules: AxeRule[]): FormattedRule[] =>
     nodes: mapNodes(rule.nodes)
   }));
 
-export const formatAxeResults = (results: AxeResults): FormattedResult => ({
+export const formatAxeResults = (results: AxeResults, options: { includePasses?: boolean } = {}): FormattedResult => ({
   summary: {
     violations: results.violations.length,
     passes: results.passes.length,
@@ -60,11 +60,11 @@ export const formatAxeResults = (results: AxeResults): FormattedResult => ({
     inapplicable: results.inapplicable.length
   },
   violations: mapRules(results.violations),
-  passes: mapRules(results.passes),
+  passes: options.includePasses ? mapRules(results.passes) : [],
   incomplete: mapRules(results.incomplete)
 });
 
-export const formatAxeResultsMarkdown = (formatted: FormattedResult) => {
+export const formatAxeResultsMarkdown = (formatted: FormattedResult, options: { includePasses?: boolean } = {}) => {
   const lines: string[] = [];
 
   lines.push('Summary');
@@ -101,7 +101,9 @@ export const formatAxeResultsMarkdown = (formatted: FormattedResult) => {
 
   addRuleSection('Violations', formatted.violations);
   addRuleSection('Incomplete', formatted.incomplete);
-  addRuleSection('Passes', formatted.passes);
+  if (options.includePasses) {
+    addRuleSection('Passes', formatted.passes);
+  }
 
   return lines.join('\n');
 };
