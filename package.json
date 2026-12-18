@@ -12,16 +12,16 @@
   "license": "MIT",
   "description": "MCP server for axe-core accessibility audits",
   "dependencies": {
-    "@axe-core/playwright": "^4.11.0",
-    "@modelcontextprotocol/sdk": "^1.25.3",
-    "axe-core": "^4.11.1",
-    "jsdom": "^27.4.0",
-    "playwright": "^1.58.0",
-    "zod": "^4.3.6"
+    "@axe-core/playwright": "^4.14.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.2.0",
+    "playwright": "^1.66.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/jsdom": "^27.0.0",
-    "@types/node": "^25.1.0",
-    "typescript": "^5.9.3"
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^25.9.13",
+    "typescript": "^7.0.2"
   }
 }
