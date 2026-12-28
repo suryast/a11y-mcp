@@ -5,7 +5,7 @@ MCP server for axe-core accessibility audits. It runs over stdio. Entry point: `
 ## Commands
 
 - `npm run build` compiles `src/` to `dist/` with `tsc`.
-- `npm test` builds, then runs `test/smoke.mjs`. The test starts `dist/index.js` over stdio with the MCP SDK client. It needs no web server.
+- `npm test` builds, then runs `test/settle.test.mjs` and `test/smoke.mjs`. The settle test uses a fake Playwright page with a jsdom document, so it needs no browser. The smoke test starts `dist/index.js` over stdio with the MCP SDK client. It needs no web server.
 - `npm start` runs the built server.
 - Use Node 24 or later. The package is ESM (`"type": "module"`), so local imports end in `.js`.
 

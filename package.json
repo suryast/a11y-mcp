@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "npm run build && node test/smoke.mjs"
+    "test": "npm run build && node --test test/settle.test.mjs && node test/smoke.mjs"
   },
   "keywords": [],
   "author": "",

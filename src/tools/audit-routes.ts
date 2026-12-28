@@ -159,7 +159,8 @@ export const auditRoutes = async (
           redirected: navigation.redirected,
           http_status: navigation.httpStatus,
           violations: results.violations.reduce((count, rule) => count + rule.nodes.length, 0),
-          settled: navigation.settled
+          settled: navigation.settled,
+          ...(navigation.stillLoading ? { still_loading: navigation.stillLoading } : {})
         });
       } catch (error) {
         summaries.push({ route: task.route, viewport: task.viewport, status: 'error', error: firstLine(error) });

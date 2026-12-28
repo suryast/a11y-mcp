@@ -81,6 +81,8 @@ export interface NavigationResult {
   loginRedirect: boolean;
   /** False when settle_ms passed before the page stopped loading. The scan may have missed content. */
   settled: boolean;
+  /** What was still loading when settle_ms passed. Only present when settled is false. */
+  stillLoading?: string[];
 }
 
 export interface AuditRoutesInput extends AuditBaseInput, PageLoadInput {
@@ -115,6 +117,8 @@ export interface PageScanSummary {
   violations?: number;
   /** False when settle_ms passed before the page stopped loading. */
   settled?: boolean;
+  /** What was still loading when settle_ms passed. Only present when settled is false. */
+  still_loading?: string[];
   error?: string;
 }
 

@@ -88,7 +88,8 @@ The message shows the page address without its query string and fragment, becaus
   A page has settled when no request has been in flight for 500 ms, the DOM has not changed for
   500 ms, and no `busy_selector` element is visible. WebSocket and event-stream connections do not count.
   A page that does not settle in time is still scanned, but the result marks it as not settled,
-  because content that loaded later is not in the result.
+  because content that loaded later is not in the result. The result also names what was still loading:
+  unfinished requests (without their query strings), visible `busy_selector` elements, and the element that changed last.
 - `busy_selector` - CSS selector for loading indicators, such as your spinner component
   (default `[aria-busy="true"]`)
 - `timeout_ms` - Timeout for each page (default 30000)
