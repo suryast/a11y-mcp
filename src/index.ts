@@ -99,7 +99,12 @@ server.registerTool(
     }
 
     if (!navigation.settled) {
-      notes.push('Warning: the page did not settle within settle_ms. Content that loaded later is not in the results.');
+      notes.push(
+        [
+          'Warning: the page did not settle within settle_ms. Content that loaded later is not in the results.',
+          ...(navigation.stillLoading ?? []).map(reason => `- ${reason}`)
+        ].join('\n')
+      );
     }
 
     if (!navigation.loginRedirect && navigation.redirected) {

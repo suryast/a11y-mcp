@@ -219,7 +219,10 @@ export const routeReportMarkdown = (report: RouteScanReport, options: { full: bo
   if (unsettledPages.length > 0) {
     lines.push('## Pages that did not settle');
     lines.push('These pages still had requests, DOM changes or a busy element when settle_ms passed. Scan them again with a larger settle_ms.');
-    unsettledPages.forEach(page => lines.push(`- ${page.route} [${page.viewport}]`));
+    unsettledPages.forEach(page => {
+      lines.push(`- ${page.route} [${page.viewport}]`);
+      page.still_loading?.forEach(reason => lines.push(`  - ${reason}`));
+    });
     lines.push('');
   }
 
